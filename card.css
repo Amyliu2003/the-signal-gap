@@ -1,0 +1,38 @@
+
+:root{
+  --ink:#111; --bg:#fff; --accent:#1f6feb; --soft:#e9eef5;
+  --card-w: 2.5in; --card-h: 3.5in; --radius: 12px; --pad: 12px;
+  --small: 11px; --base: 13.5px; --title: 17px;
+}
+*{box-sizing:border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact;}
+body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;}
+.page{display:flex; flex-wrap:wrap; gap:10px; padding:10px; background:var(--soft);}
+.card{
+  width:var(--card-w); height:var(--card-h); border-radius:var(--radius);
+  background:var(--bg); color:var(--ink); border:1px solid #cfd7e3;
+  box-shadow:0 1px 0 rgba(0,0,0,.05);
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:var(--pad);
+}
+.card .header{font-weight:700; font-size:var(--title); line-height:1.1;}
+.card .sub{font-size:var(--small); color:#555; text-transform:uppercase; letter-spacing:.04em;}
+.card .body{font-size:var(--base); line-height:1.35;}
+.card .tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+.tag{font-size:10px; padding:3px 6px; border-radius:999px; background:#eef3fb; border:1px solid #dfe8f7;}
+.hr{height:1px; background:#e7edf6; margin:6px 0;}
+.bump{margin-top:8px;}
+.kv{display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:var(--small);}
+.badge{font-size:10px; padding:2px 6px; border-radius:6px; border:1px solid #d8e0ee;}
+.badge.truth{background:#e8f6ef; border-color:#bfe6cf;}
+.badge.partial{background:#fff7e6; border-color:#ffe0a3;}
+.badge.false{background:#fdecec; border-color:#f6bcbc;}
+.print-note{font-size:10px; color:#666;}
+/* Backs */
+.back .watermark{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:.06; font-size:64px; font-weight:800;}
+.back .body{position:relative; z-index:2;}
+/* Utilities */
+.small{font-size:var(--small); color:#444;}
+.highlight{background:#fff3b0; padding:0 3px; border-radius:4px;}
+/* Print */
+@page{size:letter landscape; margin:8mm;}
+@media print {.page{background:#fff; gap:6px; padding:6px}}

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><title>Blue Halite — Scoreboard</title>
+<link rel="stylesheet" href="cards.css">
+</head><body>
+
+<div class="page" style="gap:16px;">
+  <section class="card" style="width:5.5in; height:auto;">
+    <div class="header">Trust / Panic Track</div>
+    <div class="hr"></div>
+    <div class="body">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+        <div>
+          <div class="sub">Trust (0–10)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            <!-- draw circles 0..10 -->
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <!-- 11 tokens -->
+              <span class="badge truth">0</span><span class="badge truth">1</span><span class="badge truth">2</span>
+              <span class="badge truth">3</span><span class="badge truth">4</span><span class="badge truth">5</span>
+              <span class="badge truth">6</span><span class="badge truth">7</span><span class="badge truth">8</span>
+              <span class="badge truth">9</span><span class="badge truth">10</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sub">Panic (0–10)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            <span class="badge false">0</span><span class="badge false">1</span><span class="badge false">2</span>
+            <span class="badge false">3</span><span class="badge false">4</span><span class="badge false">5</span>
+            <span class="badge false">6</span><span class="badge false">7</span><span class="badge false">8</span>
+            <span class="badge false">9</span><span class="badge false">10</span>
+          </div>
+        </div>
+      </div>
+      <div class="bump small"><strong>Win:</strong> Truth if Trust &gt; Panic after 6 stories. Disinfo if Panic ≥ Trust (or hits 10). PR solo if |T−P| ≤ 1.</div>
+    </div>
+  </section>
+
+  <section class="card" style="width:5.5in; height:auto;">
+    <div class="header">Player Scores</div>
+    <div class="hr"></div>
+    <div class="body small">
+      <table style="width:100%; border-collapse:collapse; font-size:11px;">
+        <thead><tr><th align="left">Player</th><th>Cred</th><th>Followers</th><th>Rep</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Journalist</td><td></td><td></td><td>—</td><td></td></tr>
+          <tr><td>Scientist</td><td></td><td></td><td>—</td><td></td></tr>
+          <tr><td>Citizen A</td><td></td><td></td><td>—</td><td></td></tr>
+          <tr><td>Citizen B</td><td></td><td></td><td>—</td><td></td></tr>
+          <tr><td>Citizen C</td><td></td><td></td><td>—</td><td></td></tr>
+          <tr><td>PR</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Disinfo 1</td><td></td><td></td><td>—</td><td></td></tr>
+          <tr><td>Disinfo 2</td><td></td><td></td><td>—</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+</body></html>

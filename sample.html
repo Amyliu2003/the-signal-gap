@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blue Halite — Minimal Cards</title>
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+    background: #f7f7fb;
+    color: #121212;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    padding: 16px;
+}
+
+.card {
+    width: 280px;
+    height: 392px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.corner {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    background: #0ea5e9;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.1;
+    flex: 1;
+}
+
+/* IMAGE SLOT (optional) */
+.media {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BODY */
+.body {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.35;
+}
+
+.meta {
+    padding: 6px 12px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+    color: #374151;
+}
+
+/* PUBLIC vs PRIVATE SECTIONS */
+.private {
+    position: relative;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+.private::before {
+    content: "Moderator Only";
+    position: absolute;
+    top: -8px;
+    right: 10px;
+    font-size: 10px;
+    color: #fff;
+    background: #111a;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.public-only {
+}
+
+.private .secret {
+    filter: blur(6px) contrast(0.8);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* In screen mode, add .reveal to body to show moderator content */
+body.reveal .private .secret {
+    filter: none;
+}
+
+body.reveal .private::before {
+    content: "Revealed";
+    background: #16a34a;
+}
+
+/* TRUTH BADGES (only on backs) */
+.badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+}
+
+.truth {
+    background: #e8faf1;
+    border-color: #c8f2da;
+    color: #065f46;
+}
+
+.partial {
+    background: #fff7e6;
+    border-color: #ffe1a3;
+    color: #8a4b00;
+}
+
+.false {
+    background: #fdecec;
+    border-color: #f6bcbc;
+    color: #991b1b;
+}
+
+/* FLIP LAYOUT (front/back) */
+.stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+}
+
+.face {
+    position: relative;
+}
+
+.face.back .public-only {
+    display: none;
+}
+
+.face.back .private {
+    display: block;
+}
+
+.face.front .private {
+    display: none;
+}
+
+/* Print behavior: default = front/public; add .reveal before print for moderator scripts */
+@media print {
+    body {
+        background: #fff;
+    }
+    .wrapper {
+        gap: 10px;
+        padding: 10px;
+    }
+}
+
+.small {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.hr {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 8px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Screen toggle (remove for print) -->
+<div style="padding:10px 16px;">
+  <label class="small"><input id="revealToggle" type="checkbox"> Reveal moderator info (backs/private)</label>
+</div>
+
+<div class="wrapper">
+  <!-- ONE CARD: Story with Front (public) and Back (private) stacked for print/preview -->
+  <section class="stack">
+    <!-- FRONT (Public) -->
+    <article class="card face front">
+      <div class="header">
+        <div class="corner">6</div>
+        <div class="title">Power Plant Goes Silent</div>
+      </div>
+      <div class="media">
+        <!-- public teaser image allowed -->
+        <img src="EV-PP7-A.png" alt="False-color thermal image of a compact facility; core appears cool.">
+      </div>
+      <div class="body public-only">
+        <p><strong>Initial report:</strong> The Rhine Energy Core 7 station disconnects from the grid as a safety measure.</p>
+        <p class="small">Rumor seeds: “Meltdown confirmed” • “Secret evacuation underway”</p>
+      </div>
+      <div class="meta public-only">
+        <span class="tag">Energy</span><span class="tag">Infrastructure</span><span class="tag">Developing</span>
+      </div>
+      <div class="private">
+        <!-- on the FRONT we still hide private bits (blurred) but you can show a hint strip -->
+        <div class="body secret">
+          <div class="badges"><span class="badge truth">Hidden Truth: TRUE</span></div>
+          <div class="hr"></div>
+          <p><strong>Verification note:</strong> Orbital IR shows below-normal core temps; automatic SCRAM per protocol.</p>
+          <p><strong>Twist hook:</strong> Worker illness report (unrelated) may re-open debate later.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BACK (Moderator view only) -->
+    <article class="card face back">
+      <div class="header">
+        <div class="corner">GM</div>
+        <div class="title">Moderator Notes — PP7</div>
+      </div>
+      <div class="body">
+        <div class="badges">
+          <span class="badge truth">Truth</span>
+          <span class="badge">Evidence: EV-PP7-A (authentic)</span>
+        </div>
+        <div class="hr"></div>
+        <p><strong>Full analysis text (read when Science lands):</strong> “Independent IR scans confirm low core temps; shutdown matched safety protocol; no containment breach.”</p>
+        <p><strong>If Twist fires:</strong> Announce “worker illness unrelated to radiation” and allow Disinfo to cite fabricated memo EV-PP7-E.</p>
+      </div>
+      <div class="meta">
+        <span class="tag">Reveal on Science</span><span class="tag">Use if PR: Delay & Context</span>
+      </div>
+      <div class="private">
+        <!--
+          Back is entirely private;
+          no blur in reveal mode
+        -->
+        <div class="body secret">
+          <p class="small">Card ID: STORY-PP7</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Example Evidence card -->
+  <section class="stack">
+    <!-- Evidence FRONT (Public) -->
+    <article class="card face front">
+      <div class="header">
+        <div class="corner">EV</div>
+        <div class="title">Infrared Snapshot (Orbital)</div>
+      </div>
+      <div class="media">
+        <img src="EV-PP7-A.png" alt="False-color infrared view of the plant with a cool central area.">
+      </div>
+      <div class="body public-only">
+        <p class="small"><strong>Caption:</strong> Satellite thermal frame; annotations: roof arrays, coolant lines. Source: OSINT mirror.</p>
+      </div>
+      <div class="meta public-only">
+        <span class="tag">Image</span><span class="tag">Satellite</span><span class="tag">OSINT</span>
+      </div>
+      <div class="private">
+        <div class="body secret">
+          <div class="badges"><span class="badge truth">AUTHENTIC</span></div>
+          <p><strong>Supports:</strong> Preventive shutdown (no meltdown).</p>
+          <p class="small"><em>Lab-Quick:</em> “Calibration verified; signature consistent with cooldown.”</p>
+          <p class="small"><em>Full:</em> “Cross-satellite consensus; no thermal excursion.”</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Evidence BACK (Moderator) -->
+    <article class="card face back">
+      <div class="header">
+        <div class="corner">GM</div>
+        <div class="title">EV-PP7-A • Classification</div>
+      </div>
+      <div class="body">
+        <div class="badges"><span class="badge truth">AUTHENTIC</span></div>
+        <div class="hr"></div>
+        <p><strong>Reveal timing:</strong> Scientist analysis completes → disclose support text above.</p>
+        <p><strong>If Disinfo attacks:</strong> remind GM the fake memo is EV-PP7-E (Fabricated).</p>
+      </div>
+    </article>
+  </section>
+</div>
+
+<script>
+const cb = document.getElementById('revealToggle');
+if(cb){ cb.addEventListener('change', e => {
+  document.body.classList.toggle('reveal', e.target.checked);
+});}
+</script>
+</body>
+</html>
